@@ -258,7 +258,8 @@ PATH		["][./ _A-Za-z0-9]*["]
 				    * yylineno is zero-based instead of
 				    * one-based.
 				    */
-				   yylineno = strtol(ptr, &ptr, 0) - 1;
+				   long line_number = strtol(ptr, &ptr, 0);
+				   yylineno = (line_number > INT_MAX ? INT_MAX : line_number) - 1;
 
                                    /* From GLSL 3.30 and GLSL ES on, after processing the
                                     * line directive (including its new-line), the implementation
@@ -290,7 +291,8 @@ PATH		["][./ _A-Za-z0-9]*["]
                                     * yylineno is zero-based instead of
                                     * one-based.
                                     */
-                                   yylineno = strtol(ptr, &ptr, 0) - 1;
+                                   long line_number = strtol(ptr, &ptr, 0);
+                                   yylineno = (line_number > INT_MAX ? INT_MAX : line_number) - 1;
 
                                    /* From GLSL 3.30 and GLSL ES on, after processing the
                                     * line directive (including its new-line), the implementation
@@ -325,7 +327,8 @@ PATH		["][./ _A-Za-z0-9]*["]
 				    * yylineno is zero-based instead of
 				    * one-based.
 				    */
-				   yylineno = strtol(ptr, &ptr, 0) - 1;
+				   long line_number = strtol(ptr, &ptr, 0);
+				   yylineno = (line_number > INT_MAX ? INT_MAX : line_number) - 1;
 
                                    /* From GLSL 3.30 and GLSL ES on, after processing the
                                     * line directive (including its new-line), the implementation
